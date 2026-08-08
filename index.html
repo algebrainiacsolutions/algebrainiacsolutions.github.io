@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algebrainiac Solutions</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=zodiak@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem;
+      --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem; --space-20: 5rem;
+      --color-bg: #f7f6f2; --color-surface: #f9f8f5; --color-surface-2: #fbfbf9; --color-border: #d4d1ca;
+      --color-text: #28251d; --color-text-muted: #7a7974; --color-primary: #01696f; --color-primary-hover: #0c4e54;
+      --radius-md: 0.5rem; --radius-lg: 0.75rem; --radius-xl: 1rem; --radius-full: 9999px;
+      --shadow-sm: 0 1px 2px rgba(40,37,29,.06); --shadow-md: 0 8px 24px rgba(40,37,29,.08);
+      --content-default: 960px; --font-body: 'Satoshi', sans-serif; --font-display: 'Zodiak', serif;
+    }
+    [data-theme="dark"] {
+      --color-bg: #171614; --color-surface: #1c1b19; --color-surface-2: #201f1d; --color-border: #393836;
+      --color-text: #cdccca; --color-text-muted: #979692; --color-primary: #4f98a3; --color-primary-hover: #227f8b;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,.2); --shadow-md: 0 8px 24px rgba(0,0,0,.3);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;background:var(--color-bg);color:var(--color-text)}
+    img,svg{display:block;max-width:100%}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit;cursor:pointer;border:none;background:none}
+    .container{max-width:var(--content-default);margin:0 auto;padding:0 var(--space-4)}
+    .skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:var(--space-4);top:var(--space-4);background:var(--color-surface);padding:var(--space-3);border-radius:var(--radius-md)}
+    header{position:sticky;top:0;background:color-mix(in srgb, var(--color-bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--color-border);z-index:10}
+    .nav{display:flex;justify-content:space-between;align-items:center;padding:var(--space-4) 0;gap:var(--space-4)}
+    .brand{display:flex;align-items:center;gap:var(--space-3);font-weight:700}
+    .brand svg{width:32px;height:32px}
+    .nav-links{display:flex;gap:var(--space-4);font-size:var(--text-sm);color:var(--color-text-muted)}
+    .nav-actions{display:flex;gap:var(--space-3);align-items:center}
+    .theme-toggle,.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--radius-full)}
+    .theme-toggle{width:44px;border:1px solid var(--color-border)}
+    .btn{padding:0 var(--space-5);font-size:var(--text-sm);font-weight:700}
+    .btn-primary{background:var(--color-primary);color:#fff}.btn-primary:hover{background:var(--color-primary-hover)}
+    .btn-secondary{border:1px solid var(--color-border);background:var(--color-surface)}
+    section{padding:clamp(var(--space-10),7vw,var(--space-20)) 0}
+    .hero{display:grid;gap:var(--space-8);align-items:center}
+    .eyebrow{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.08em;color:var(--color-text-muted);font-weight:700}
+    h1,h2{font-family:var(--font-display);line-height:1.1}
+    h1{font-size:var(--text-2xl);max-width:12ch}
+    h2{font-size:var(--text-xl);margin-bottom:var(--space-4)}
+    .hero p,.section-intro{max-width:60ch;color:var(--color-text-muted)}
+    .hero-card,.card{background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-sm)}
+    .hero-card{padding:var(--space-6);display:grid;gap:var(--space-4)}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:var(--space-4)}
+    .stat{padding:var(--space-4);background:var(--color-surface-2);border-radius:var(--radius-lg);border:1px solid var(--color-border)}
+    .stat strong{display:block;font-size:var(--text-lg)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-4);margin-top:var(--space-6)}
+    .card{padding:var(--space-5)}
+    .card h3{font-size:var(--text-lg);margin-bottom:var(--space-2)}
+    .card p{color:var(--color-text-muted)}
+    .process{display:grid;gap:var(--space-4);counter-reset:step}
+    .step{display:flex;gap:var(--space-4);align-items:flex-start;padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface)}
+    .step::before{counter-increment:step;content:counter(step);width:2rem;height:2rem;border-radius:50%;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+    .pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-4)}
+    .price{font-size:var(--text-lg);font-weight:700;margin:var(--space-3) 0}
+    footer{padding:var(--space-10) 0 var(--space-16);border-top:1px solid var(--color-border)}
+    .footer-box{display:flex;flex-direction:column;gap:var(--space-4);padding:var(--space-6);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-xl)}
+    @media (max-width: 720px){.nav-links{display:none}.hero{grid-template-columns:1fr}}
+    @media (min-width: 721px){.hero{grid-template-columns:1.2fr .8fr}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Excel Automation Portfolio logo">
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <rect x="4" y="4" width="40" height="40" rx="12" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M16 15h16M16 24h16M16 33h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M30 29l4 4 7-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span>Algebrainiac Solutions</span>
+      </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">◐</button>
+        <a class="btn btn-primary" href="#contact">Book a call</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section>
+      <div class="container hero">
+        <div>
+          <div class="eyebrow">Excel • VBA • Workflow Design</div>
+          <h1>Excel automation for businesses that need cleaner workflows and better reporting.</h1>
+          <p>Custom Excel tools, VBA scripts, reporting systems, and spreadsheet cleanup for teams that already run critical work in Excel and want fewer manual steps, fewer errors, and clearer outputs.</p>
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.5rem;">
+            <a class="btn btn-primary" href="#contact">Start a project</a>
+            <a class="btn btn-secondary" href="#projects">View sample projects</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Highlights">
+          <div class="stats">
+            <div class="stat"><strong>Finance & Ops</strong><span>Business-aware spreadsheet design</span></div>
+            <div class="stat"><strong>Executive-ready</strong><span>Reports leadership can actually use</span></div>
+            <div class="stat"><strong>Maintenance friendly</strong><span>Tools built for handoff and support</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <h2>Services</h2>
+        <p class="section-intro">The best fit is a small or mid-sized business already working in Excel that wants to automate recurring work, standardize messy files, or build a more reliable reporting process.</p>
+        <div class="grid">
+          <article class="card"><h3>Workflow automation</h3><p>Recurring reports, imports, reconciliations, and manual spreadsheet tasks turned into repeatable systems.</p></article>
+          <article class="card"><h3>VBA development</h3><p>Custom macros and workbook tools for validation, cleanup, one-click actions, and internal workflow support.</p></article>
+          <article class="card"><h3>Reporting dashboards</h3><p>KPI dashboards, leadership summaries, and scorecards built for clear business interpretation.</p></article>
+          <article class="card"><h3>Spreadsheet cleanup</h3><p>Repair fragile workbooks, organize inputs and outputs, reduce errors, and make files easier to maintain.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <h2>Sample projects</h2>
+        <div class="grid">
+          <article class="card"><h3>Sales and incentive automation</h3><p>Monthly sales imports, commission or spiff logic, and reporting outputs that feed management summaries.</p></article>
+          <article class="card"><h3>Executive KPI dashboard</h3><p>Raw operational data transformed into a clear workbook with summary metrics, trends, and decision-ready views.</p></article>
+          <article class="card"><h3>Workbook repair and standardization</h3><p>Messy business files cleaned up with better structure, validation, and repeatable usage rules.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="container">
+        <h2>Process</h2>
+        <div class="process">
+          <div class="step"><div><strong>Review the workflow</strong><p>Clarify what the business is doing today, where the spreadsheet pain lives, and what the final output should be.</p></div></div>
+          <div class="step"><div><strong>Define scope</strong><p>Agree on the deliverable, file inputs, revision limits, and whether support is one-time or ongoing.</p></div></div>
+          <div class="step"><div><strong>Build and test</strong><p>Create the workbook, logic, and automation with testing on agreed examples before handoff.</p></div></div>
+          <div class="step"><div><strong>Launch and support</strong><p>Provide notes, walkthrough, and optional support for updates, fixes, and future enhancements.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Starting offers</h2>
+        <div class="pricing">
+          <article class="card"><h3>Spreadsheet rescue</h3><div class="price">From $195</div><p>Fix broken formulas, clean up structure, and improve usability in an existing workbook.</p></article>
+          <article class="card"><h3>Automation build</h3><div class="price">From $650</div><p>Automate a recurring report or operational spreadsheet process with a clean final handoff.</p></article>
+          <article class="card"><h3>Custom VBA tool</h3><div class="price">From $1,250</div><p>Create a tailored macro or workbook system for a repeatable business workflow.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-box">
+        <h2>Contact</h2>
+        <p>Have a spreadsheet process that takes too long or breaks too often? Send a short description of the workflow, the current file, and the result you want to achieve.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a class="btn btn-primary" href="mailto:loganpoe@outlook.com">Email inquiry</a>
+          <a class="btn btn-secondary" href="#main">Back to top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.querySelector('[data-theme-toggle]');
+      let mode = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', mode);
+      btn.addEventListener('click', function () {
+        mode = mode === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', mode);
+      });
+    }());
+  </script>
+</body>
+</html>
